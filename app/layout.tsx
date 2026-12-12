@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { BASE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -11,16 +12,25 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  // Единственный источник адреса сайта — NEXT_PUBLIC_SITE_URL (см. site.config.mjs)
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Альтаир Live — сибирский медиапортал",
-    template: "%s | Альтаир Live",
+    default: `${SITE_NAME} — сибирский медиапортал`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "Не просто что случилось. Что это меняет, для кого и что будет дальше. Иркутск, Улан-Удэ, Красноярск и вся Сибирь.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://altair-live.vercel.app"),
+  description: SITE_DESCRIPTION,
+  icons: {
+    icon: [{ url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" }],
+  },
+  alternates: {
+    canonical: `${SITE_URL}/`,
+    types: { "application/rss+xml": [{ url: `${SITE_URL}/rss.xml`, title: SITE_NAME }] },
+  },
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    siteName: "Альтаир Live",
+    siteName: SITE_NAME,
+    url: `${SITE_URL}/`,
   },
   robots: {
     index: true,

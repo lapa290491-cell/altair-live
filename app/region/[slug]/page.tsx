@@ -1,37 +1,35 @@
-import { ArticleCard } from "@/components/news/ArticleCard";
-import { getDemoArticles } from "@/lib/demo-data";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArticleGrid } from "@/components/news/ArticleGrid";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { getArticlesByRegion } from "@/lib/articles";
+import { REGIONS, getRegion } from "@/lib/taxonomy";
+import { absoluteUrl } from "@/lib/site";
 
-const REGIONS: Record<string, string> = {
-  irkutsk: "Иркутск и Иркутская область",
-  "ulan-ude": "Улан-Удэ и Республика Бурятия",
-  krasnoyarsk: "Красноярск и Красноярский край",
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export default function RegionPage({ params }: { params: { slug: string } }) {
-  const title = REGIONS[params.slug];
-  if (!title) notFound();
-
-  const articles = getDemoArticles(params.slug);
-
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="mb-2 text-3xl font-bold">{title}</h1>
-      <p className="mb-6 text-muted">Региональная лента. В демонстрационном режиме показаны учебные материалы с меткой «Демонстрация».</p>
-      <div className="grid gap-4 md:grid-cols-2">
-        {articles.map((a) => (
-          <ArticleCard key={a.id} article={a} />
-        ))}
-      </div>
-      {articles.length === 0 && (
-        <div className="rounded-xl border border-dashed border-line p-8 text-center text-muted">
-          Пока нет материалов по этому региону. Демо-данные ограничены.
-        </div>
-      )}
-    </div>
-  );
-}
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(REGIONS).map((slug) => ({ slug }));
+  return REGIONS.map((r) => ({ slug: r.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const r = getRegion(slug);
+  if (!r) return {};
+  return { title: r.fullTitle, description: `Новости и разборы: ${r.fullTitle}.`, alternates: { canonical: absoluteUrl(`/region/${r.slug}`) } };
+}
+
+export default async function RegionPage({ params }: Props) {
+  const { slug } = await params;
+  const region = getRegion(slug);
+  if (!region) notFound();
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+      <PageHeader kicker="Регион" title={region.fullTitle} description="Новости, разборы и афиша региона." />
+      <ArticleGrid articles={getArticlesByRegion(region.slug)} empty="По этому региону материалы скоро появятся." />
+    </div>
+  );
 }

@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/PageHeader";
+
+export const metadata: Metadata = { title: "Политика конфиденциальности" };
+
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="mb-4 text-3xl font-bold">Политика конфиденциальности</h1>
-      <p>В демонстрационном режиме персональные данные не собираются. При подключении аналитики и аутентификации будет применяться минимизация данных и прозрачная политика.</p>
+    <div className="mx-auto max-w-3xl px-4 py-8 md:py-12">
+      <PageHeader kicker="Документы" title="Политика конфиденциальности" />
+      <div className="space-y-5 text-[17px] leading-relaxed text-ink/90">
+        <p>Сайт «Альтаир Live» не требует регистрации и не собирает персональные данные через формы.</p>
+        <p>Поиск по сайту работает прямо в вашем браузере: запросы не отправляются на наши серверы.</p>
+        <p>Если мы подключим аналитику или подписку, эта страница будет обновлена: мы опишем, какие данные собираются, зачем и как от этого отказаться.</p>
+      </div>
     </div>
   );
 }

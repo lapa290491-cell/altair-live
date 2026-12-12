@@ -1,35 +1,35 @@
-import { ArticleCard } from "@/components/news/ArticleCard";
-import { getDemoArticles } from "@/lib/demo-data";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArticleGrid } from "@/components/news/ArticleGrid";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { getArticlesByCategory } from "@/lib/articles";
+import { CATEGORIES, getCategory } from "@/lib/taxonomy";
+import { absoluteUrl } from "@/lib/site";
 
-const CATEGORIES: Record<string, { title: string; description: string }> = {
-  "na-sluhu": { title: "На слуху", description: "Резонансные и обсуждаемые темы." },
-  "chto-tvoritsya": { title: "Что творится?", description: "Конфликты, происшествия, город, власть и общество." },
-  "nashi-dengi": { title: "Наши деньги", description: "Тарифы, зарплаты, налоги, ЖКХ, бюджет." },
-  "sibirskiy-dvizh": { title: "Сибирский движ", description: "Городская жизнь, развлечения, события, культура." },
-  "nashi-lyudi": { title: "Наши люди", description: "Портреты, сильные герои, истории." },
-  "kuda-shodit": { title: "Куда сходить", description: "Афиша, маршруты, досуг." },
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export default function CategoryPage({ params }: { params: { slug: string } }) {
-  const cat = CATEGORIES[params.slug];
-  if (!cat) notFound();
-
-  const articles = getDemoArticles(undefined, params.slug);
-
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="mb-2 text-3xl font-bold">{cat.title}</h1>
-      <p className="mb-6 text-muted">{cat.description} Демонстрационные материалы отмечены.</p>
-      <div className="grid gap-4 md:grid-cols-2">
-        {articles.map((a) => (
-          <ArticleCard key={a.id} article={a} />
-        ))}
-      </div>
-    </div>
-  );
-}
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(CATEGORIES).map((slug) => ({ slug }));
+  return CATEGORIES.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const c = getCategory(slug);
+  if (!c) return {};
+  return { title: c.title, description: c.description, alternates: { canonical: absoluteUrl(`/category/${c.slug}`) } };
+}
+
+export default async function CategoryPage({ params }: Props) {
+  const { slug } = await params;
+  const cat = getCategory(slug);
+  if (!cat) notFound();
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+      <PageHeader kicker="Рубрика" title={cat.title} description={cat.description} />
+      <ArticleGrid articles={getArticlesByCategory(cat.slug)} />
+    </div>
+  );
 }
