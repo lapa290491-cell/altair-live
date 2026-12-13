@@ -1,4 +1,4 @@
-:HL["/altair-live/_next/static/chunks/03egn808pdo9g.css","style"]
+:HL["/altair-live/_next/static/chunks/20tohquag_5_z.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"pa7cw2QZy1g-pO_6nxsbM","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"UpFUFFC_9Cxp1Prw5o32D","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

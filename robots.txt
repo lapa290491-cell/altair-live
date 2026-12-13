@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /altair-live/search/
+
+Sitemap: https://lapa290491-cell.github.io/altair-live/sitemap.xml
