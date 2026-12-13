@@ -36,7 +36,11 @@ export const articleSchema = z.object({
   coverImage: z.string().min(1).optional(),
   coverAlt: z.string().optional(),
   sources: z.array(z.object({ title: z.string().min(1), url: z.url() })).min(1),
+  coverIsIllustration: z.boolean().optional(),
   featured: z.boolean(),
+  brief: z.array(z.string().min(1)).max(5).optional(),
+  keyNumber: z.object({ value: z.string().min(1), label: z.string().min(1), from: z.string().optional() }).optional(),
+  heroTitle: z.object({ main: z.string().min(1), accent: z.string().min(1), dek: z.string().optional() }).optional(),
   whatChanges: z
     .object({
       forWhom: z.string().optional(),

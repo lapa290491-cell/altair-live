@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Исправления" };
 
 export default function CorrectionsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 md:py-12">
+    <div className="mx-auto wrap max-w-[860px] py-8 md:py-12">
       <PageHeader kicker="Редакция" title="Исправления" />
       <div className="space-y-5 text-[17px] leading-relaxed text-ink/90">
         <p>Если в материале «Альтаира» есть ошибка, мы её исправляем. Существенные исправления — в цифрах, датах, именах и выводах — отмечаются в самой статье с датой обновления.</p>

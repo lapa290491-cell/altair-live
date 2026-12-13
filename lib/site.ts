@@ -24,5 +24,6 @@ export const CONTACTS = {
   adsEmail: "",
   phone: "",
   telegram: "",
+  max: "",
   vk: "",
 };

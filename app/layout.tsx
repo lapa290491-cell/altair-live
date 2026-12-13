@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { LocalBar } from "@/components/layout/LocalBar";
+import { getAllArticles } from "@/lib/articles";
 import { BASE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-manrope",
+const onest = localFont({
+  src: "./fonts/onest.woff",
+  variable: "--font-onest",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -43,9 +46,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const latest = getAllArticles().find((a) => !a.featured);
   return (
-    <html lang="ru" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="ru" className={`${onest.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-canvas text-ink">
+        <LocalBar flash={latest ? { href: "/news/" + latest.slug + "/", title: latest.title } : undefined} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

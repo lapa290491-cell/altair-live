@@ -15,7 +15,7 @@ export const BASE_PATH =
     ? process.env.NEXT_PUBLIC_BASE_PATH.replace(/\/+$/, "")
     : new URL(SITE_URL).pathname.replace(/\/+$/, "");
 
-export const SITE_NAME = "Альтаир Live";
+export const SITE_NAME = "Альтаир.live";
 export const SITE_TAGLINE = "Не просто что случилось. Что это меняет, для кого и что будет дальше.";
 export const SITE_DESCRIPTION =
   "Сибирский медиапортал: Иркутск, Улан-Удэ, Красноярск и Байкал. Не просто что случилось — что это меняет, для кого и что будет дальше.";

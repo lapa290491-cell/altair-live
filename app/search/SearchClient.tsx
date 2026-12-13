@@ -26,7 +26,13 @@ function snippet(text: string, terms: string[]): string {
 
 export function SearchClient({ index }: { index: SearchEntry[] }) {
   const params = useSearchParams();
-  const [query, setQuery] = useState(() => params.get("q") ?? "");
+  const urlQuery = params.get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  const [seenUrlQuery, setSeenUrlQuery] = useState(urlQuery);
+  if (urlQuery !== seenUrlQuery) {
+    setSeenUrlQuery(urlQuery);
+    setQuery(urlQuery);
+  }
 
   const prepared = useMemo(
     () =>
@@ -93,7 +99,7 @@ export function SearchClient({ index }: { index: SearchEntry[] }) {
             {index.slice(0, 10).map((e) => (
               <li key={e.slug} className="p-4">
                 <div className="text-xs text-muted">{e.categoryTitle} · {dateFmt.format(new Date(e.publishedAt))}</div>
-                <Link href={`/news/${e.slug}`} className="font-semibold hover:text-blue">{e.title}</Link>
+                <Link href={"/news/" + e.slug + "/"} className="font-semibold hover:text-blue">{e.title}</Link>
               </li>
             ))}
           </ul>
@@ -109,7 +115,7 @@ export function SearchClient({ index }: { index: SearchEntry[] }) {
                 <div className="mb-1 text-xs text-muted">
                   {e.categoryTitle} · {e.regionTitle} · {dateFmt.format(new Date(e.publishedAt))}
                 </div>
-                <Link href={`/news/${e.slug}`} className="text-lg font-semibold leading-snug hover:text-blue">{e.title}</Link>
+                <Link href={"/news/" + e.slug + "/"} className="text-lg font-semibold leading-snug hover:text-blue">{e.title}</Link>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{snippet(`${e.subtitle} ${e.text}`, terms)}</p>
               </li>
             ))}

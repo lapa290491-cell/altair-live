@@ -27,7 +27,7 @@ export default async function RegionPage({ params }: Props) {
   if (!region) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+    <div className="mx-auto wrap py-8 md:py-12">
       <PageHeader kicker="Регион" title={region.fullTitle} description="Новости, разборы и афиша региона." />
       <ArticleGrid articles={getArticlesByRegion(region.slug)} empty="По этому региону материалы скоро появятся." />
     </div>

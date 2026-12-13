@@ -3,30 +3,42 @@ import type { Article } from "@/lib/articles";
 import { getCategory } from "@/lib/taxonomy";
 import { withBasePath } from "@/lib/site";
 
-export function ArticleCover({ article, className = "", large = false }: { article: Article; className?: string; large?: boolean }) {
+export function ArticleCover({
+  article,
+  className = "",
+  large = false,
+  showLabel = true,
+}: {
+  article: Pick<Article, "coverImage" | "coverAlt" | "title" | "categorySlug" | "coverIsIllustration">;
+  className?: string;
+  large?: boolean;
+  showLabel?: boolean;
+}) {
   const category = getCategory(article.categorySlug);
 
   if (article.coverImage) {
     return (
-      <div className={`relative overflow-hidden bg-canvas ${className}`}>
+      <div className={"relative overflow-hidden bg-sand " + className}>
         <Image
           src={withBasePath(article.coverImage)}
           alt={article.coverAlt ?? article.title}
           fill
-          sizes={large ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 768px) 380px, 100vw"}
+          sizes={large ? "(min-width: 1024px) 900px, 100vw" : "(min-width: 768px) 400px, 100vw"}
           className="object-cover"
         />
+        {showLabel && article.coverIsIllustration ? (
+          <span className="absolute right-2 top-2 rounded-full bg-ink/55 px-2 py-0.5 text-[11px] text-white/90">Иллюстрация</span>
+        ) : null}
       </div>
     );
   }
 
-  // Фолбэк: аккуратный градиент рубрики с «созвездием»
-  const from = category?.from ?? "#0B0F1A";
-  const to = category?.to ?? "#2563EB";
+  const from = category?.from ?? "#0B3B73";
+  const to = category?.to ?? "#FF5B45";
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
-      style={{ backgroundImage: `linear-gradient(135deg, ${from} 0%, ${to} 100%)` }}
+      className={"relative overflow-hidden " + className}
+      style={{ backgroundImage: "linear-gradient(135deg, " + from + " 0%, " + to + " 100%)" }}
       aria-hidden="true"
     >
       <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full opacity-70">
@@ -41,14 +53,9 @@ export function ArticleCover({ article, className = "", large = false }: { artic
           <circle cx="340" cy="95" r="2" opacity="0.7" />
           <circle cx="300" cy="30" r="1.8" opacity="0.6" />
           <path d="M260 52 L264 66 L278 70 L264 74 L260 88 L256 74 L242 70 L256 66 Z" />
-          <circle cx="80" cy="40" r="1" opacity="0.5" />
-          <circle cx="360" cy="180" r="1.2" opacity="0.5" />
-          <circle cx="150" cy="60" r="1" opacity="0.5" />
         </g>
       </svg>
-      <div className={`absolute bottom-0 left-0 p-4 font-semibold text-white/90 ${large ? "text-lg md:p-6" : "text-sm"}`}>
-        {category?.title}
-      </div>
+      {large ? <div className="absolute bottom-0 left-0 p-5 text-lg font-semibold text-white/90">{category?.title}</div> : null}
     </div>
   );
 }

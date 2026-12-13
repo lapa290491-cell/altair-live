@@ -5,7 +5,7 @@ export function ArticleGrid({ articles, empty }: { articles: Article[]; empty?: 
   if (articles.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-line bg-paper p-10 text-center text-muted">
-        {empty ?? "Материалы в этом разделе появятся в ближайшее время."}
+        {empty ?? "В этом разделе пока нет материалов."}
       </div>
     );
   }

@@ -1,88 +1,178 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArticleCard } from "@/components/news/ArticleCard";
-import { formatDate, getAllArticles, getArticlesByCategory, getFeaturedArticle, getLatestPublishedAt } from "@/lib/articles";
-import { CATEGORIES, REGIONS } from "@/lib/taxonomy";
+import { HeroLead } from "@/components/home/HeroLead";
+import { HomeFeed, type FeedItem } from "@/components/home/HomeFeed";
+import { FormatBadge } from "@/components/news/FormatBadge";
+import { formatShortDate, getAllArticles, getFeaturedArticle } from "@/lib/articles";
+import { CATEGORIES, FORMATS, getCategory, getFormat, getRegion } from "@/lib/taxonomy";
+import { CONTACTS, withBasePath } from "@/lib/site";
 
 export default function HomePage() {
   const all = getAllArticles();
   const hero = getFeaturedArticle();
-  const latest = all.filter((a) => a.slug !== hero?.slug).slice(0, 6);
-  const latestDate = getLatestPublishedAt();
-  const shown = new Set([hero?.slug, ...latest.map((a) => a.slug)]);
-  const sections = CATEGORIES.map((c) => ({ c, items: getArticlesByCategory(c.slug).filter((a) => !shown.has(a.slug)).slice(0, 3) })).filter(
-    (s) => s.items.length > 0,
-  );
+  if (!hero) return null;
+  const rest = all.filter((a) => a.slug !== hero.slug);
+  const flash = rest[0];
+  const flashes = rest.slice(0, 4);
+  const numbers = rest.filter((a) => a.keyNumber).slice(0, 3);
+  const heroHref = "/news/" + hero.slug + "/";
+  const cat = getCategory(hero.categorySlug);
+
+  const feed: FeedItem[] = rest.map((a) => {
+    const c = getCategory(a.categorySlug);
+    return {
+      slug: a.slug,
+      title: a.title,
+      subtitle: a.subtitle,
+      date: formatShortDate(a.publishedAt),
+      cat: a.categorySlug,
+      catTitle: c?.title ?? "",
+      color: c?.to ?? "#0B3B73",
+      from: c?.from ?? "#0B3B73",
+      to: c?.to ?? "#FF5B45",
+      formatTitle: a.format !== "standard" ? getFormat(a.format)?.title : undefined,
+      region: getRegion(a.regionSlug)?.fullTitle ?? "",
+      readTime: a.readTime,
+      cover: a.coverImage ? withBasePath(a.coverImage) : undefined,
+      coverAlt: a.coverAlt,
+    };
+  });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 md:py-10">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
-        <div>Вся Сибирь{latestDate ? ` · ${formatDate(latestDate)}` : ""}</div>
-        <div className="flex gap-5">
-          <Link href="/about" className="hover:text-ink">О проекте</Link>
-          <Link href="/editorial-policy" className="hover:text-ink">Редакция</Link>
-        </div>
-      </div>
-
-      {hero && (
-        <section className="mb-12">
-          <ArticleCard article={hero} variant="hero" />
-        </section>
-      )}
-
-      {latest.length > 0 && (
-        <section className="mb-14">
-          <div className="mb-5 flex items-end justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight">Свежее</h2>
-            <Link href="/search" className="text-sm text-blue">Все материалы →</Link>
+    <div className="wrap">
+      <section className="hero" aria-label="Главная новость">
+        <div className="min-w-0">
+          <div className="kick">
+            <FormatBadge format={hero.format} />
+            {cat ? <Link href={"/category/" + cat.slug + "/"} className="hover:text-ink">{cat.title}</Link> : null}
+            <span>·</span>
+            <span>{formatShortDate(hero.publishedAt)}</span>
+            <span>·</span>
+            <span>{hero.readTime} мин</span>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {latest.map((a) => (
-              <ArticleCard key={a.id} article={a} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {sections.map(({ c, items }) => (
-        <section key={c.slug} className="mb-14">
-          <div className="mb-5 flex items-end justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight">{c.title}</h2>
-            <Link href={`/category/${c.slug}`} className="text-sm text-blue">Вся рубрика →</Link>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((a) => (
-              <ArticleCard key={a.id} article={a} />
-            ))}
-          </div>
-        </section>
-      ))}
-
-      <section className="mb-14 overflow-hidden rounded-3xl bg-ink text-paper">
-        <div className="p-6 md:p-10">
-          <div className="mb-2 text-sm font-medium text-accent">Альтаир · Второй вопрос</div>
-          <h2 className="mb-3 text-2xl font-semibold tracking-tight md:text-3xl">Что это значит для нас?</h2>
-          <p className="mb-6 max-w-xl text-paper/70">
-            После громкого события ищем следующий проверяемый вопрос: кого коснётся, сколько стоит, когда вступит в силу и имеет ли отношение к Сибири.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/vtoroy-vopros" className="inline-flex items-center rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink">Второй вопрос →</Link>
-            <Link href="/poschital" className="inline-flex items-center rounded-full border border-paper/30 px-5 py-2.5 text-sm font-medium">Альтаир посчитал</Link>
-            <Link href="/izmenilos" className="inline-flex items-center rounded-full border border-paper/30 px-5 py-2.5 text-sm font-medium">Изменилось</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-4">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight">Регионы</h2>
-        <div className="grid gap-3 md:grid-cols-4">
-          {REGIONS.map((r) => (
-            <Link key={r.slug} href={`/region/${r.slug}`} className="rounded-2xl border border-line bg-paper p-6 transition hover:border-blue/40">
-              <div className="text-lg font-semibold">{r.title}</div>
-              <div className="mt-1 text-sm text-muted">{r.fullTitle}</div>
+          <h1>
+            <Link href={heroHref}>
+              {hero.heroTitle ? (
+                <>
+                  {hero.heroTitle.main} <mark>{hero.heroTitle.accent}</mark>
+                </>
+              ) : (
+                hero.title
+              )}
             </Link>
-          ))}
+          </h1>
+          <p className="dek">{hero.heroTitle?.dek ?? hero.subtitle}</p>
+          <HeroLead
+            href={heroHref}
+            brief={hero.brief ?? []}
+            excerpt={hero.excerpt}
+            forWhom={hero.whatChanges?.forWhom}
+            inPractice={hero.whatChanges?.inPractice}
+          />
+        </div>
+        <div className="hr">
+          <Link href={heroHref} className="absolute inset-0 z-[1]" aria-label={hero.title}>
+            {hero.coverImage ? (
+              <span className="ph">
+                <Image src={withBasePath(hero.coverImage)} alt={hero.coverAlt ?? hero.title} fill priority sizes="(min-width: 860px) 500px, 100vw" />
+              </span>
+            ) : null}
+            <span className="shade" />
+            {hero.keyNumber ? (
+              <>
+                <span className="bignum">
+                  {hero.keyNumber.from ? (
+                    <>
+                      <s>{hero.keyNumber.from}</s>
+                      <i>→</i>
+                    </>
+                  ) : null}
+                  <b>{hero.keyNumber.value}</b>
+                </span>
+                <span className="lb">{hero.keyNumber.label}</span>
+              </>
+            ) : null}
+            {hero.coverIsIllustration ? <span className="ill">Иллюстрация</span> : null}
+          </Link>
+          {flash ? (
+            <Link href={"/news/" + flash.slug + "/"} className="fc">
+              <small><i />Молния · {formatShortDate(flash.publishedAt)}</small>
+              <b>{flash.title}</b>
+            </Link>
+          ) : null}
         </div>
       </section>
+
+      <section className="fl" aria-label="Молнии">
+        {flashes.map((a) => (
+          <Link key={a.slug} href={"/news/" + a.slug + "/"}>
+            <small>⚡ {formatShortDate(a.publishedAt)} · {getCategory(a.categorySlug)?.title}</small>
+            <b>{a.title}</b>
+          </Link>
+        ))}
+      </section>
+
+      {numbers.length > 0 && (
+        <section aria-label="Числа дня">
+          <div className="sec-h">
+            <h2>Числа дня</h2>
+            <span>Цифры из наших разборов — нажмите, чтобы прочитать</span>
+          </div>
+          <div className="nums">
+            {numbers.map((a) => (
+              <Link key={a.slug} href={"/news/" + a.slug + "/"}>
+                <strong>{a.keyNumber!.value}</strong>
+                <span>{a.keyNumber!.label}</span>
+                <small>{getCategory(a.categorySlug)?.title} · {formatShortDate(a.publishedAt)} →</small>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="body">
+        <section aria-label="Лента материалов" className="min-w-0">
+          <div className="sec-h">
+            <h2>Лента</h2>
+            <span>{all.length} материалов · <Link href="/search/" className="font-bold text-coral">Поиск по всем →</Link></span>
+          </div>
+          <HomeFeed items={feed} cats={CATEGORIES.map((c) => ({ slug: c.slug, title: c.title, color: c.to }))} />
+        </section>
+        <aside className="side">
+          <div className="nat">
+            <span className="lab">Для бизнеса</span>
+            <h4>Спецпроекты и реклама на «Альтаире»</h4>
+            <p>Расскажем о вашем деле так же внимательно, как о городе: понятно, проверенно и в редакционной вёрстке.</p>
+            <ul>
+              <li>Нативные спецпроекты и партнёрские разборы</li>
+              <li>Спонсорство рубрик и «Чисел дня»</li>
+              <li>Вся реклама маркируется по закону</li>
+            </ul>
+            <Link href="/contacts/#reklama" className="go">Обсудить проект →</Link>
+          </div>
+          <div className="box2">
+            <h4>Альтаир в ленте</h4>
+            <p>Подпишитесь на RSS — новые материалы будут приходить в ваш агрегатор. Каналы в Telegram и MAX — в разделе контактов.</p>
+            <div className="b">
+              <a href={withBasePath("/rss.xml")}>RSS-лента</a>
+              {CONTACTS.telegram ? (
+                <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+              ) : (
+                <Link href="/contacts/#kanaly">Telegram и MAX</Link>
+              )}
+            </div>
+          </div>
+          <div className="fmt">
+            <div className="pg-k mb-1">Форматы Альтаира</div>
+            {FORMATS.filter((f) => f.path).map((f) => (
+              <Link key={f.slug} href={f.path + "/"}>
+                <b>{f.title}</b>
+                <span>{f.description}</span>
+              </Link>
+            ))}
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Редакционная полит�
 
 export default function EditorialPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 md:py-12">
+    <div className="mx-auto wrap max-w-[860px] py-8 md:py-12">
       <PageHeader kicker="Редакция" title="Редакционная политика" />
       <ul className="list-disc space-y-3 pl-5 text-[17px] leading-relaxed text-ink/90">
         <li>Чётко разделяем факт, версию, мнение и редакционный расчёт.</li>

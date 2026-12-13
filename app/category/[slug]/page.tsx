@@ -27,7 +27,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!cat) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+    <div className="mx-auto wrap py-8 md:py-12">
       <PageHeader kicker="Рубрика" title={cat.title} description={cat.description} />
       <ArticleGrid articles={getArticlesByCategory(cat.slug)} />
     </div>
