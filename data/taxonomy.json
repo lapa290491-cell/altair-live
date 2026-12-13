@@ -1,0 +1,94 @@
+{
+  "categories": [
+    {
+      "slug": "na-sluhu",
+      "title": "На слуху",
+      "description": "Резонансные и обсуждаемые темы.",
+      "from": "#1E1B4B",
+      "to": "#F43F5E"
+    },
+    {
+      "slug": "chto-tvoritsya",
+      "title": "Что творится?",
+      "description": "Город, власть, происшествия и общество.",
+      "from": "#0B0F1A",
+      "to": "#2563EB"
+    },
+    {
+      "slug": "nashi-dengi",
+      "title": "Наши деньги",
+      "description": "Тарифы, зарплаты, налоги, ЖКХ и бюджет.",
+      "from": "#064E3B",
+      "to": "#10B981"
+    },
+    {
+      "slug": "sibirskiy-dvizh",
+      "title": "Сибирский движ",
+      "description": "Байкал, регион, спорт, культура и события Сибири.",
+      "from": "#0C4A6E",
+      "to": "#0EA5E9"
+    },
+    {
+      "slug": "nashi-lyudi",
+      "title": "Наши люди",
+      "description": "Портреты, сильные герои и их истории.",
+      "from": "#7C2D12",
+      "to": "#F59E0B"
+    },
+    {
+      "slug": "kuda-shodit",
+      "title": "Куда сходить",
+      "description": "Афиша, маршруты и досуг.",
+      "from": "#4C1D95",
+      "to": "#EC4899"
+    }
+  ],
+  "regions": [
+    {
+      "slug": "irkutsk",
+      "title": "Иркутск",
+      "fullTitle": "Иркутск и Иркутская область"
+    },
+    {
+      "slug": "ulan-ude",
+      "title": "Улан-Удэ",
+      "fullTitle": "Улан-Удэ и Республика Бурятия"
+    },
+    {
+      "slug": "krasnoyarsk",
+      "title": "Красноярск",
+      "fullTitle": "Красноярск и Красноярский край"
+    },
+    {
+      "slug": "siberia",
+      "title": "Сибирь",
+      "fullTitle": "Сибирь и Байкал"
+    }
+  ],
+  "formats": [
+    {
+      "slug": "standard",
+      "title": "Материал",
+      "path": "",
+      "description": ""
+    },
+    {
+      "slug": "vtoroy-vopros",
+      "title": "Второй вопрос",
+      "path": "/vtoroy-vopros",
+      "description": "После громкого события отвечаем на следующий проверяемый вопрос: кого коснётся, сколько стоит, когда вступит в силу и что это значит для Сибири."
+    },
+    {
+      "slug": "poschital",
+      "title": "Альтаир посчитал",
+      "path": "/poschital",
+      "description": "Редакционные расчёты с понятными формулами, входными данными и оговорками."
+    },
+    {
+      "slug": "izmenilos",
+      "title": "Изменилось",
+      "path": "/izmenilos",
+      "description": "Что поменялось в правилах, маршрутах, тарифах и решениях — и что делать с этим сейчас."
+    }
+  ]
+}

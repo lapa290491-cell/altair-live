@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
-
-const isGithubPages = process.env.GITHUB_PAGES === "true";
+import { BASE_PATH, SITE_URL } from "./site.config.mjs";
 
 const nextConfig: NextConfig = {
   output: "export",
@@ -8,9 +7,12 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath: isGithubPages ? "/altair-live" : "",
-  assetPrefix: isGithubPages ? "/altair-live/" : "",
-  // Disable features that don't work with static export if needed
+  basePath: BASE_PATH,
+  assetPrefix: BASE_PATH ? `${BASE_PATH}/` : undefined,
+  env: {
+    NEXT_PUBLIC_SITE_URL: SITE_URL,
+    NEXT_PUBLIC_BASE_PATH: BASE_PATH,
+  },
 };
 
 export default nextConfig;

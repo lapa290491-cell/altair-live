@@ -1,45 +1,63 @@
 import Link from "next/link";
+import { CATEGORIES, REGIONS, FORMATS } from "@/lib/taxonomy";
+import { CONTACTS, SITE_TAGLINE, withBasePath } from "@/lib/site";
 
 export function Footer() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="mt-20 border-t border-line bg-paper">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+    <footer className="foot mt-16">
+      <div className="wrap py-12">
         <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-1">
-            <div className="mb-3 text-lg font-semibold">Альтаир Live</div>
-            <p className="text-sm leading-relaxed text-muted">
-              Сибирский медиапортал. Не просто что случилось — что это меняет.
-            </p>
+          <div>
+            <div className="logo !text-white"><span>Альтаир<em>.</em>live</span></div>
+            <p className="mt-3 text-sm leading-relaxed">{SITE_TAGLINE}</p>
+            <div className="mt-4 flex flex-wrap gap-2 text-sm">
+              <a href={withBasePath("/rss.xml")} className="rounded-full border border-white/20 px-3 py-1.5 text-white">RSS</a>
+              {CONTACTS.telegram ? (
+                <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-3 py-1.5 text-white">Telegram</a>
+              ) : null}
+              {CONTACTS.max ? (
+                <a href={CONTACTS.max} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-3 py-1.5 text-white">MAX</a>
+              ) : null}
+              {!CONTACTS.telegram || !CONTACTS.max ? (
+                <Link href="/contacts/#kanaly" className="rounded-full border border-white/20 px-3 py-1.5 text-white">Telegram и MAX</Link>
+              ) : null}
+            </div>
           </div>
           <div>
-            <div className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Рубрики</div>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/category/na-sluhu" className="hover:text-blue">На слуху</Link></li>
-              <li><Link href="/category/chto-tvoritsya" className="hover:text-blue">Что творится?</Link></li>
-              <li><Link href="/category/nashi-dengi" className="hover:text-blue">Наши деньги</Link></li>
-              <li><Link href="/vtoroy-vopros" className="hover:text-blue">Второй вопрос</Link></li>
+            <h5>Рубрики</h5>
+            <ul className="space-y-2">
+              {CATEGORIES.map((c) => (
+                <li key={c.slug}><Link href={"/category/" + c.slug + "/"}>{c.title}</Link></li>
+              ))}
             </ul>
           </div>
           <div>
-            <div className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Регионы</div>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/region/irkutsk" className="hover:text-blue">Иркутск</Link></li>
-              <li><Link href="/region/ulan-ude" className="hover:text-blue">Улан-Удэ</Link></li>
-              <li><Link href="/region/krasnoyarsk" className="hover:text-blue">Красноярск</Link></li>
+            <h5>Регионы и форматы</h5>
+            <ul className="space-y-2">
+              {REGIONS.map((r) => (
+                <li key={r.slug}><Link href={"/region/" + r.slug + "/"}>{r.fullTitle}</Link></li>
+              ))}
+              {FORMATS.filter((f) => f.path).map((f) => (
+                <li key={f.slug}><Link href={f.path + "/"}>{f.title}</Link></li>
+              ))}
             </ul>
           </div>
           <div>
-            <div className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">О проекте</div>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/about" className="hover:text-blue">О проекте</Link></li>
-              <li><Link href="/editorial-policy" className="hover:text-blue">Редакционная политика</Link></li>
-              <li><Link href="/privacy" className="hover:text-blue">Конфиденциальность</Link></li>
-              <li><Link href="/contacts" className="hover:text-blue">Контакты</Link></li>
+            <h5>Редакция</h5>
+            <ul className="space-y-2">
+              <li><Link href="/about/">О редакции</Link></li>
+              <li><Link href="/contacts/">Контакты</Link></li>
+              <li><Link href="/contacts/#reklama">Реклама и спецпроекты</Link></li>
+              <li><Link href="/editorial-policy/">Редакционная политика</Link></li>
+              <li><Link href="/corrections/">Исправления</Link></li>
+              <li><Link href="/privacy/">Конфиденциальность</Link></li>
             </ul>
           </div>
         </div>
-        <div className="mt-10 border-t border-line pt-6 text-center text-xs text-muted">
-          © 2026 Альтаир Live · Демонстрационный режим
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-xs md:flex-row">
+          <span>© {year} Альтаир.live · Иркутск · 16+</span>
+          <span>При использовании материалов ссылка на «Альтаир.live» обязательна.</span>
         </div>
       </div>
     </footer>

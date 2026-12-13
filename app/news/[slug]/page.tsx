@@ -1,67 +1,200 @@
-import { getDemoArticle, DEMO_ARTICLES } from "@/lib/demo-data";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleBody } from "@/components/news/ArticleBody";
+import { ArticleCover } from "@/components/news/ArticleCover";
+import { ArticleCard } from "@/components/news/ArticleCard";
+import { FormatBadge } from "@/components/news/FormatBadge";
+import { RichText } from "@/components/news/RichText";
+import { ShareButtons } from "@/components/news/ShareButtons";
+import { formatDate, getAllArticles, getArticle, getRelatedArticles, stripMarkup } from "@/lib/articles";
+import { getCategory, getRegion } from "@/lib/taxonomy";
+import { SITE_NAME, absoluteUrl, withBasePath } from "@/lib/site";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return DEMO_ARTICLES.map((a) => ({ slug: a.slug }));
+  return getAllArticles().map((a) => ({ slug: a.slug }));
 }
 
-export default function NewsPage({ params }: { params: { slug: string } }) {
-  const article = getDemoArticle(params.slug);
+function imageUrl(src: string): string {
+  return src.startsWith("http") ? src : absoluteUrl(src).replace(/\/$/, "");
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const a = getArticle(slug);
+  if (!a) return {};
+  const url = absoluteUrl("/news/" + a.slug);
+  const description = stripMarkup(a.subtitle);
+  return {
+    title: a.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: a.title,
+      description,
+      publishedTime: a.publishedAt,
+      modifiedTime: a.updatedAt ?? a.publishedAt,
+      section: getCategory(a.categorySlug)?.title,
+      ...(a.coverImage ? { images: [{ url: imageUrl(a.coverImage) }] } : {}),
+    },
+  };
+}
+
+const WHAT_CHANGES_LABELS: { key: "forWhom" | "inPractice" | "watchNext" | "actionToday"; label: string }[] = [
+  { key: "forWhom", label: "Для кого" },
+  { key: "inPractice", label: "На практике" },
+  { key: "watchNext", label: "Что дальше" },
+  { key: "actionToday", label: "Что сделать сегодня" },
+];
+
+export default async function NewsPage({ params }: Props) {
+  const { slug } = await params;
+  const article = getArticle(slug);
   if (!article) notFound();
 
+  const category = getCategory(article.categorySlug);
+  const region = getRegion(article.regionSlug);
+  const url = absoluteUrl("/news/" + article.slug);
+  const related = getRelatedArticles(article, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: stripMarkup(article.subtitle),
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    author: { "@type": "Organization", name: article.author },
+    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: imageUrl("/logo.svg") } },
+    mainEntityOfPage: url,
+    articleSection: category?.title,
+    ...(article.coverImage ? { image: article.coverImage.startsWith("http") ? article.coverImage : withBasePath(article.coverImage) } : {}),
+  };
+
   return (
-    <article className="mx-auto max-w-3xl px-4 py-8">
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <span className="rounded bg-signal/10 px-2 py-1 font-medium text-signal">Демонстрация</span>
-        <span className="text-muted">{article.kind}</span>
-        <span className="text-muted">{new Date(article.publishedAt).toLocaleString("ru-RU")}</span>
-      </div>
-      <h1 className="mb-3 text-3xl font-bold leading-tight md:text-4xl">{article.headline}</h1>
-      <p className="mb-6 text-lg text-muted">{article.deck}</p>
+    <article className="wrap py-8 md:py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="mx-auto max-w-[820px]">
+        <nav className="kick" aria-label="Навигация">
+          <Link href="/" className="hover:text-ink">Главное</Link>
+          <span>/</span>
+          {category && <Link href={"/category/" + category.slug + "/"} className="font-bold uppercase tracking-wide text-coral hover:underline">{category.title}</Link>}
+          <FormatBadge format={article.format} />
+          {region && <Link href={"/region/" + region.slug + "/"} className="hover:text-ink">{region.title}</Link>}
+        </nav>
 
-      <div className="mb-6 rounded-xl border border-line bg-paper p-4">
-        <div className="mb-2 font-medium">Главное за 15 секунд</div>
-        <ul className="space-y-1 text-sm">
-          {article.summaryPoints.map((p, i) => (
-            <li key={i}>• {p}</li>
-          ))}
-        </ul>
-      </div>
+        <h1 className="art-h1 mb-4">{article.title}</h1>
+        <p className="mb-6 text-lg font-medium leading-snug text-ink/85 md:text-[21px]">{article.subtitle}</p>
 
-      <div className="prose prose-neutral max-w-none mb-8" dangerouslySetInnerHTML={{ __html: article.body.replace(/\n/g, "<br/>").replace(/## /g, "<h2>").replace(/### /g, "<h3>") }} />
-
-      {article.secondQuestion && (
-        <div className="mb-6 rounded-xl border border-blue/30 bg-blue/5 p-5">
-          <div className="text-sm font-medium text-blue">Второй вопрос</div>
-          <div className="mt-1 font-medium">{article.secondQuestion}</div>
-          <p className="mt-2 text-sm text-muted">{article.whatItMeans}</p>
+        <div className="mb-7 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-3 text-sm text-muted">
+          <span className="font-semibold text-ink">{article.author}</span>
+          <span>·</span>
+          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, true)}</time>
+          {article.updatedAt && (
+            <>
+              <span>·</span>
+              <span>обновлено {formatDate(article.updatedAt, true)}</span>
+            </>
+          )}
+          <span>·</span>
+          <span>{article.readTime} мин чтения</span>
         </div>
-      )}
 
-      <div className="mb-6">
-        <div className="mb-2 font-medium">Источники и документы</div>
-        {article.sources.length ? (
-          <ul className="space-y-1 text-sm">
+        {article.brief && article.brief.length > 0 && (
+          <section className="brief mb-8" aria-label="Коротко">
+            <h2>⚡ За 30 секунд</h2>
+            <ol className="grid gap-2">
+              {article.brief.map((b, i) => (
+                <li key={i} className="flex items-baseline gap-3 text-[16.5px] font-semibold leading-snug">
+                  <span className="num-dot">{i + 1}</span>
+                  {b}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {article.coverImage ? (
+          <figure className="mb-8">
+            <ArticleCover article={article} large showLabel={false} className="aspect-[16/9] rounded-[6px_32px_6px_32px]" />
+            <figcaption className="mt-2 text-xs text-muted">
+              {article.coverIsIllustration ? "Иллюстрация. " : ""}
+              {article.coverAlt ?? ""}
+            </figcaption>
+          </figure>
+        ) : null}
+
+        <p className="mb-8 text-xl font-medium leading-relaxed text-ink">
+          <RichText text={article.excerpt} />
+        </p>
+
+        <ArticleBody blocks={article.content} />
+
+        {article.keyNumber && (
+          <div className="mt-10 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t-[3px] border-coral pt-5">
+            <span className="text-5xl font-extrabold tracking-tight text-blue md:text-6xl">
+              {article.keyNumber.from ? <span className="text-muted line-through decoration-coral">{article.keyNumber.from}</span> : null}
+              {article.keyNumber.from ? <span className="mx-2 text-coral">→</span> : null}
+              {article.keyNumber.value}
+            </span>
+            <span className="max-w-sm text-base font-medium leading-snug">{article.keyNumber.label}</span>
+          </div>
+        )}
+
+        {article.whatChanges && (
+          <section id="chto-menyaet" className="chg-full mt-10 scroll-mt-28">
+            <div className="k mb-2">Альтаир · Главное</div>
+            <h2 className="mb-5 text-2xl font-extrabold tracking-tight">Что это меняет и что дальше</h2>
+            <dl className="grid gap-5 md:grid-cols-2">
+              {WHAT_CHANGES_LABELS.filter((l) => article.whatChanges?.[l.key]).map((l) => (
+                <div key={l.key}>
+                  <dt>{l.label}</dt>
+                  <dd>
+                    <RichText text={article.whatChanges![l.key]!} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        <section className="mt-10">
+          <h2 className="mb-3 text-lg font-extrabold text-blue">Источники</h2>
+          <ol className="list-decimal space-y-2 pl-5 text-sm">
             {article.sources.map((s, i) => (
               <li key={i}>
-                <a href={s.url} className="text-blue hover:underline" target="_blank" rel="noopener noreferrer">{s.title}</a> ({s.type})
+                <a href={s.url} className="text-blue underline decoration-coral/40 underline-offset-2 hover:decoration-coral" target="_blank" rel="noopener noreferrer">{s.title}</a>
               </li>
             ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-muted">Учебные источники не указаны.</p>
-        )}
+          </ol>
+        </section>
+
+        <div className="mt-10 border-t border-line pt-6">
+          <ShareButtons title={article.title} url={url} />
+          <p className="mt-4 text-xs text-muted">
+            Нашли ошибку или неточность? <Link href="/corrections/" className="text-blue underline">Сообщите редакции</Link>.
+          </p>
+        </div>
       </div>
 
-      <div className="flex gap-4 text-sm">
-        <button className="rounded-md border border-line px-3 py-1.5">Поделиться</button>
-        <button className="rounded-md border border-line px-3 py-1.5">Скопировать ссылку</button>
-      </div>
-
-      <div className="mt-8 text-xs text-muted">
-        Автор: {article.author}. Это демонстрационный материал. Не индексируется в продакшене.
-      </div>
+      {related.length > 0 && (
+        <section className="mt-14">
+          <div className="sec-h">
+            <h2>Читайте также</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {related.map((a) => (
+              <ArticleCard key={a.id} article={a} />
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   );
 }
-
