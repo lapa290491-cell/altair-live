@@ -2,85 +2,91 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/world/</loc>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lapa290491-cell.github.io/altair-live/vtoroy-vopros/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/poschital/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/izmenilos/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/about/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/contacts/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/editorial-policy/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/corrections/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/privacy/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/category/na-sluhu/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:33.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/category/chto-tvoritsya/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:13.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/category/nashi-dengi/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:04:33.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/category/sibirskiy-dvizh/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-11T05:30:00.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/category/nashi-lyudi/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-11T07:30:00.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -98,21 +104,117 @@
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/region/ulan-ude/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:13.000Z</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/region/krasnoyarsk/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T20:05:33.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/region/siberia/</loc>
+    <lastmod>2026-12-11T05:30:00.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://lapa290491-cell.github.io/altair-live/region/siberia/</loc>
-    <lastmod>2026-12-12T01:00:00.000Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/mir-frs-podnyala-stavku-4-4-25-cb-rossii-18-dekabrya-ipoteka/</loc>
+    <lastmod>2026-12-14T20:05:53.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/krasnoyarsk-sud-generalov-26-gektarov-solnechnyy/</loc>
+    <lastmod>2026-12-14T20:05:33.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/ulan-ude-detsad-obmorozhenie-rebenka-ugolovnoe-delo/</loc>
+    <lastmod>2026-12-14T20:05:13.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/mir-sila-sibiri-44-mlrd-kubometrov-kovykta-irkutskaya-oblast/</loc>
+    <lastmod>2026-12-14T20:04:53.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/krasnoyarskiy-kray-byudzhet-2027-defitsit-59-7-mlrd/</loc>
+    <lastmod>2026-12-14T20:04:33.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/buryatiya-ipoteka-5-5-procenta-pochemu-deshevle-sibiri/</loc>
+    <lastmod>2026-12-14T20:04:13.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/mir-ii-chipy-huawei-ascend-baidu-b300-sibirskie-cod/</loc>
+    <lastmod>2026-12-14T20:03:53.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/krasnoyarsk-pavilony-arenda-784-rublya-15-7-tysyachi-2029/</loc>
+    <lastmod>2026-12-14T20:03:33.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/ulan-ude-elektrofiltry-tri-kotelnye-vybrosy-41-75-tonny/</loc>
+    <lastmod>2026-12-14T20:03:13.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/mir-zoloto-3720-dollarov-bodayba-sukhoy-log/</loc>
+    <lastmod>2026-12-14T20:02:53.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/krasnoyarsk-platnye-parkovki-v-centre-25-rubley-74-mesta/</loc>
+    <lastmod>2026-12-14T20:02:33.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/ulan-ude-moroz-30-mladshie-klassy-otklyucheniya-9-10-dekabrya/</loc>
+    <lastmod>2026-12-14T20:02:13.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/mir-torgovlya-rossii-i-kitaya-271-mlrd-dollarov-rekord/</loc>
+    <lastmod>2026-12-14T20:01:53.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/krasnoyarsk-lenina-52-obval-grunta-stroyka-priostanovlena/</loc>
+    <lastmod>2026-12-14T20:01:33.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/ulan-ude-shkola-na-760-mest-v-centre-gotova-na-70-procentov/</loc>
+    <lastmod>2026-12-14T20:01:13.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lapa290491-cell.github.io/altair-live/news/mir-neft-brent-nizhe-85-minimum-s-avgusta/</loc>
+    <lastmod>2026-12-14T20:00:53.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lapa290491-cell.github.io/altair-live/news/novyy-god-v-irkutske-2027-kuda-skhodit/</loc>

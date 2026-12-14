@@ -1,6 +1,6 @@
-:HL["/altair-live/_next/static/chunks/20tohquag_5_z.css","style"]
+:HL["/altair-live/_next/static/chunks/2bef7e9nrf7gh.css","style"]
 :HL["/altair-live/_next/static/media/onest-s.p.12imjgijfxbit.woff","font",{"crossOrigin":"","type":"font/woff"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"nashi-dengi","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"category","h":262208,"c":"$Q2"}]]
-0:{"b":"UpFUFFC_9Cxp1Prw5o32D","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"FVLeQeSkSk_IGQUNZ1Q0Y","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
