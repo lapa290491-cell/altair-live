@@ -14,7 +14,7 @@
 | excerpt | string | да | Лид — первый абзац, крупным шрифтом в начале статьи |
 | content | Block[] | да | Тело статьи (см. ниже) |
 | categorySlug | enum | да | `na-sluhu` · `chto-tvoritsya` · `nashi-dengi` · `sibirskiy-dvizh` · `nashi-lyudi` · `kuda-shodit` |
-| regionSlug | enum | да | `irkutsk` · `ulan-ude` · `krasnoyarsk` · `siberia` |
+| regionSlug | enum | да | `irkutsk` · `ulan-ude` · `krasnoyarsk` · `siberia` · `world` |
 | format | enum | да | `standard` · `vtoroy-vopros` · `poschital` · `izmenilos` |
 | publishedAt | string | да | ISO-дата с часовым поясом: `2026-12-09T12:00:00+08:00` |
 | updatedAt | string | нет | ISO-дата обновления |
@@ -28,7 +28,14 @@
 | brief | string[] | нет | 2–5 коротких пунктов для режима «⚡ За 30 сек» (главная и начало статьи) |
 | keyNumber | object | нет | Главная цифра: `value`, `label` (обяз.), `from` (было — для вида «100 → 81»). Идёт в «Числа дня» и на обложку главной |
 | heroTitle | object | нет | Крупный заголовок первого экрана: `main`, `accent` (коралловым), `dek` |
+| siberiaAngle | object | для `world` — да | Блок «Мир → Сибирь»: `title`, `lead` (1–2 предложения), `points` (конкретные факты: цены, экспорт, рубль, торговля). Нет честной связи с Сибирью — новость в «В мире» не берём. Сборка падает, если у материала `world` нет этого блока |
 | whatChanges | object | нет | Блок «Что это меняет и что дальше»: `forWhom`, `inPractice`, `watchNext`, `actionToday` (все строки, все необязательны) |
+
+## Города и раздел «В мире»
+
+- Переключатель города в шапке: Иркутск (главная), Улан-Удэ (`/region/ulan-ude/`), Красноярск (`/region/krasnoyarsk/`). Материал попадает на страницу города по `regionSlug`.
+- «В мире» — `/world/`: материалы с `regionSlug: "world"`. Они не попадают на главную, в рубрики и форматы, но есть в поиске, sitemap.xml, rss.xml и в отдельной ленте `rss-world.xml`.
+- `publishedAt` — момент публикации на сайте. Дату события и даты источников указывайте в тексте и в списке источников.
 
 ## Блоки content
 

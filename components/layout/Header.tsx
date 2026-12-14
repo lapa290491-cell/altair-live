@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { CitySwitcher } from "@/components/layout/CitySwitcher";
 import { CATEGORIES } from "@/lib/taxonomy";
 
 export function Header() {
@@ -20,6 +21,8 @@ export function Header() {
   }
 
   return (
+    <>
+    <CitySwitcher />
     <header className="hd">
       <div className="wrap">
         <Link href="/" aria-label="Альтаир.live — на главную">
@@ -49,5 +52,6 @@ export function Header() {
         </form>
       </div>
     </header>
+    </>
   );
 }

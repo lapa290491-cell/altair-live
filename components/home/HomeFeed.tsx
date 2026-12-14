@@ -17,6 +17,7 @@ export interface FeedItem {
   to: string;
   formatTitle?: string;
   region: string;
+  regionTag?: string;
   readTime: number;
   cover?: string;
   coverAlt?: string;
@@ -63,6 +64,7 @@ export function HomeFeed({ items, cats }: { items: FeedItem[]; cats: { slug: str
                   <span className="r">
                     <span className="inline-block h-2 w-2 rounded-full" style={{ background: i.color }} />
                     {i.catTitle}
+                    {i.regionTag ? <span className="rtag">{i.regionTag}</span> : null}
                     {i.formatTitle ? <span className="bdg">{i.formatTitle}</span> : null}
                     <span>· {i.readTime} мин</span>
                   </span>

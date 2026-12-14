@@ -41,6 +41,13 @@ export const articleSchema = z.object({
   brief: z.array(z.string().min(1)).max(5).optional(),
   keyNumber: z.object({ value: z.string().min(1), label: z.string().min(1), from: z.string().optional() }).optional(),
   heroTitle: z.object({ main: z.string().min(1), accent: z.string().min(1), dek: z.string().optional() }).optional(),
+  siberiaAngle: z
+    .object({
+      title: z.string().min(1),
+      lead: z.string().min(1),
+      points: z.array(z.string().min(1)).min(1),
+    })
+    .optional(),
   whatChanges: z
     .object({
       forWhom: z.string().optional(),
@@ -63,6 +70,9 @@ function load(): Article[] {
   for (const a of parsed.data) {
     if (seen.has(a.slug)) throw new Error(`data/articles.json: повторяется slug "${a.slug}"`);
     seen.add(a.slug);
+    if (a.regionSlug === "world" && !a.siberiaAngle) {
+      throw new Error(`data/articles.json: у материала раздела «В мире» "${a.slug}" нет блока siberiaAngle («Мир → Сибирь»)`);
+    }
   }
   return [...parsed.data].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
@@ -75,25 +85,39 @@ export function getAllArticles(): Article[] {
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
 }
+/** Материалы про Сибирь: всё, кроме раздела «В мире». Из них собираются главная, рубрики и форматы. */
+export function getSiberianArticles(): Article[] {
+  return ARTICLES.filter((a) => a.regionSlug !== "world");
+}
+/** Материалы раздела «В мире» (/world). */
+export function getWorldArticles(): Article[] {
+  return ARTICLES.filter((a) => a.regionSlug === "world");
+}
 export function getArticlesByCategory(slug: string): Article[] {
-  return ARTICLES.filter((a) => a.categorySlug === slug);
+  return getSiberianArticles().filter((a) => a.categorySlug === slug);
 }
 export function getArticlesByRegion(slug: string): Article[] {
   return ARTICLES.filter((a) => a.regionSlug === slug);
 }
 export function getArticlesByFormat(slug: string): Article[] {
-  return ARTICLES.filter((a) => a.format === slug);
+  return getSiberianArticles().filter((a) => a.format === slug);
 }
 export function getFeaturedArticle(): Article | undefined {
-  return ARTICLES.find((a) => a.featured) ?? ARTICLES[0];
+  const pool = getSiberianArticles();
+  return pool.find((a) => a.featured) ?? pool[0];
 }
 export function getRelatedArticles(article: Article, limit = 3): Article[] {
-  const others = ARTICLES.filter((a) => a.slug !== article.slug);
+  const isWorld = article.regionSlug === "world";
+  const others = ARTICLES.filter((a) => a.slug !== article.slug && (a.regionSlug === "world") === isWorld);
   const same = others.filter((a) => a.categorySlug === article.categorySlug || a.regionSlug === article.regionSlug);
   return [...same, ...others.filter((a) => !same.includes(a))].slice(0, limit);
 }
 export function getLatestPublishedAt(): string | undefined {
   return ARTICLES[0]?.publishedAt;
+}
+/** Свежий материал для «Молнии» в полосе «Иркутск сейчас»: только Иркутск и Сибирь. */
+export function getIrkutskFlash(): Article | undefined {
+  return ARTICLES.find((a) => !a.featured && (a.regionSlug === "irkutsk" || a.regionSlug === "siberia"));
 }
 
 export function formatDate(iso: string, withTime = false): string {

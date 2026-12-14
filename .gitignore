@@ -44,3 +44,4 @@ next-env.d.ts
 /public/robots.txt
 /public/sitemap.xml
 /public/rss.xml
+/public/rss-world.xml

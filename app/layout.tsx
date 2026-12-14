@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LocalBar } from "@/components/layout/LocalBar";
-import { getAllArticles } from "@/lib/articles";
+import { getIrkutskFlash } from "@/lib/articles";
 import { BASE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const onest = localFont({
@@ -46,7 +46,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const latest = getAllArticles().find((a) => !a.featured);
+  const latest = getIrkutskFlash();
   return (
     <html lang="ru" className={`${onest.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-canvas text-ink">

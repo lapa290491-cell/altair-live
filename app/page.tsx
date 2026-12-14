@@ -3,18 +3,20 @@ import Link from "next/link";
 import { HeroLead } from "@/components/home/HeroLead";
 import { HomeFeed, type FeedItem } from "@/components/home/HomeFeed";
 import { FormatBadge } from "@/components/news/FormatBadge";
-import { formatShortDate, getAllArticles, getFeaturedArticle } from "@/lib/articles";
+import { formatShortDate, getFeaturedArticle, getSiberianArticles } from "@/lib/articles";
 import { CATEGORIES, FORMATS, getCategory, getFormat, getRegion } from "@/lib/taxonomy";
 import { CONTACTS, withBasePath } from "@/lib/site";
 
 export default function HomePage() {
-  const all = getAllArticles();
+  const all = getSiberianArticles();
   const hero = getFeaturedArticle();
   if (!hero) return null;
   const rest = all.filter((a) => a.slug !== hero.slug);
-  const flash = rest[0];
-  const flashes = rest.slice(0, 4);
-  const numbers = rest.filter((a) => a.keyNumber).slice(0, 3);
+  // «Молнии» — про Иркутск и Сибирь; новости других городов живут в ленте и на страницах городов
+  const local = rest.filter((a) => a.regionSlug === "irkutsk" || a.regionSlug === "siberia");
+  const flash = local[0];
+  const flashes = local.slice(0, 4);
+  const numbers = local.filter((a) => a.keyNumber).slice(0, 3);
   const heroHref = "/news/" + hero.slug + "/";
   const cat = getCategory(hero.categorySlug);
 
@@ -32,6 +34,7 @@ export default function HomePage() {
       to: c?.to ?? "#FF5B45",
       formatTitle: a.format !== "standard" ? getFormat(a.format)?.title : undefined,
       region: getRegion(a.regionSlug)?.fullTitle ?? "",
+      regionTag: a.regionSlug === "ulan-ude" || a.regionSlug === "krasnoyarsk" ? getRegion(a.regionSlug)?.title : undefined,
       readTime: a.readTime,
       cover: a.coverImage ? withBasePath(a.coverImage) : undefined,
       coverAlt: a.coverAlt,

@@ -38,6 +38,7 @@ export function Footer() {
               {REGIONS.map((r) => (
                 <li key={r.slug}><Link href={"/region/" + r.slug + "/"}>{r.fullTitle}</Link></li>
               ))}
+              <li><Link href="/world/">В мире: Мир → Сибирь</Link></li>
               {FORMATS.filter((f) => f.path).map((f) => (
                 <li key={f.slug}><Link href={f.path + "/"}>{f.title}</Link></li>
               ))}

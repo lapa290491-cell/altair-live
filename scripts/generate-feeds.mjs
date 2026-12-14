@@ -46,11 +46,22 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
 // sitemap.xml
-const staticPages = ["/", "/vtoroy-vopros", "/poschital", "/izmenilos", "/about", "/contacts", "/editorial-policy", "/corrections", "/privacy"];
+const staticPages = ["/", "/world", "/vtoroy-vopros", "/poschital", "/izmenilos", "/about", "/contacts", "/editorial-policy", "/corrections", "/privacy"];
+// «В мире» — отдельный раздел /world, а не регион: у него нет страницы /region/world
+const siberian = sorted.filter((a) => a.regionSlug !== "world");
+const worldArticles = sorted.filter((a) => a.regionSlug === "world");
+const latestOf = (list) => list[0]?.updatedAt ?? list[0]?.publishedAt ?? latest;
 const entries = [
-  ...staticPages.map((p) => ({ loc: url(p), lastmod: latest, priority: p === "/" ? "1.0" : "0.5", freq: p === "/" ? "hourly" : "weekly" })),
-  ...taxonomy.categories.map((c) => ({ loc: url(`/category/${c.slug}`), lastmod: latest, priority: "0.7", freq: "daily" })),
-  ...taxonomy.regions.map((r) => ({ loc: url(`/region/${r.slug}`), lastmod: latest, priority: "0.7", freq: "daily" })),
+  ...staticPages.map((p) => ({
+    loc: url(p),
+    lastmod: p === "/world" ? latestOf(worldArticles) : latest,
+    priority: p === "/" ? "1.0" : p === "/world" ? "0.8" : "0.5",
+    freq: p === "/" ? "hourly" : p === "/world" ? "daily" : "weekly",
+  })),
+  ...taxonomy.categories.map((c) => ({ loc: url(`/category/${c.slug}`), lastmod: latestOf(siberian.filter((a) => a.categorySlug === c.slug)), priority: "0.7", freq: "daily" })),
+  ...taxonomy.regions
+    .filter((r) => r.slug !== "world")
+    .map((r) => ({ loc: url(`/region/${r.slug}`), lastmod: latestOf(sorted.filter((a) => a.regionSlug === r.slug)), priority: r.slug === "ulan-ude" || r.slug === "krasnoyarsk" ? "0.8" : "0.7", freq: "daily" })),
   ...sorted.map((a) => ({ loc: url(`/news/${a.slug}`), lastmod: a.updatedAt ?? a.publishedAt, priority: "0.8", freq: "weekly" })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -66,18 +77,19 @@ ${entries
 </urlset>
 `;
 
-// rss.xml
+// rss.xml и rss-world.xml
 const catTitle = Object.fromEntries(taxonomy.categories.map((c) => [c.slug, c.title]));
-const rss = `<?xml version="1.0" encoding="UTF-8"?>
+const regionTitle = Object.fromEntries(taxonomy.regions.map((r) => [r.slug, r.title]));
+const buildRss = ({ list, title, description, selfUrl, link }) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>${esc(SITE_NAME)}</title>
-    <link>${esc(SITE_URL)}/</link>
-    <description>${esc(SITE_DESCRIPTION)}</description>
+    <title>${esc(title)}</title>
+    <link>${esc(link)}</link>
+    <description>${esc(description)}</description>
     <language>ru</language>
-    <lastBuildDate>${new Date(latest).toUTCString()}</lastBuildDate>
-    <atom:link href="${esc(SITE_URL)}/rss.xml" rel="self" type="application/rss+xml" />
-${sorted
+    <lastBuildDate>${new Date(list[0]?.updatedAt ?? list[0]?.publishedAt ?? latest).toUTCString()}</lastBuildDate>
+    <atom:link href="${esc(selfUrl)}" rel="self" type="application/rss+xml" />
+${list
   .slice(0, 50)
   .map((a) => `    <item>
       <title>${esc(a.title)}</title>
@@ -85,6 +97,7 @@ ${sorted
       <guid isPermaLink="true">${esc(url(`/news/${a.slug}`))}</guid>
       <pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>
       <category>${esc(catTitle[a.categorySlug] ?? "")}</category>
+      <category>${esc(regionTitle[a.regionSlug] ?? "")}</category>
       <dc:creator>${esc(a.author)}</dc:creator>
       <description>${esc(strip(a.subtitle))}</description>
     </item>`)
@@ -93,8 +106,18 @@ ${sorted
 </rss>
 `;
 
+const rss = buildRss({ list: sorted, title: SITE_NAME, description: SITE_DESCRIPTION, selfUrl: `${SITE_URL}/rss.xml`, link: `${SITE_URL}/` });
+const rssWorld = buildRss({
+  list: worldArticles,
+  title: `${SITE_NAME}: В мире`,
+  description: "Мировые новости с региональным углом «Мир → Сибирь»: что событие значит для Иркутска и Сибири.",
+  selfUrl: `${SITE_URL}/rss-world.xml`,
+  link: url("/world"),
+});
+
 const pub = join(root, "public");
 writeFileSync(join(pub, "robots.txt"), robots);
 writeFileSync(join(pub, "sitemap.xml"), sitemap);
 writeFileSync(join(pub, "rss.xml"), rss);
-console.log(`[feeds] ${SITE_URL}: robots.txt, sitemap.xml (${entries.length} URL), rss.xml (${Math.min(sorted.length, 50)} материалов)`);
+writeFileSync(join(pub, "rss-world.xml"), rssWorld);
+console.log(`[feeds] ${SITE_URL}: robots.txt, sitemap.xml (${entries.length} URL), rss.xml (${Math.min(sorted.length, 50)} материалов), rss-world.xml (${worldArticles.length})`);

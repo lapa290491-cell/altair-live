@@ -38,6 +38,29 @@
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,91,69,.55); } 70% { box-shadow: 0 0 0 8px rgba(255,91,69,0); } 100% { box-shadow: 0 0 0 0 rgba(255,91,69,0); } }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
+/* Переключатель города и ссылка «В мире» */
+.cities { background: var(--color-canvas); border-bottom: 1px solid var(--color-line); }
+.cities .wrap { display: flex; align-items: center; gap: 12px; height: 44px; overflow-x: auto; white-space: nowrap; }
+.cities .lab { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+.cities .pills { flex: none; display: inline-flex; gap: 2px; background: var(--color-sand); border-radius: 999px; padding: 3px; }
+.cities .pills a { padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 650; color: #3A4658; }
+.cities .pills a:hover { background: #fff; }
+.cities .pills a.on { background: var(--color-blue); color: #fff; }
+.cities .world { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-line); font-size: 13px; font-weight: 600; color: var(--color-muted); }
+.cities .world:hover { color: var(--color-blue); border-color: var(--color-blue); }
+.cities .world.on { color: var(--color-blue); border-color: var(--color-blue); background: var(--color-blue-soft); }
+@media (max-width: 520px) { .cities .wrap { gap: 8px; } .cities .lab { display: none; } .cities .pills a { padding: 6px 11px; font-size: 13px; } .cities .world { padding: 6px 10px; } }
+
+/* Блок «Мир → Сибирь» */
+.sib { margin-top: 40px; border-radius: 6px 28px 6px 28px; border: 2px solid var(--color-blue); background: var(--color-blue-soft); padding: 22px 24px; }
+.sib .k { font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--color-coral); margin-bottom: 6px; }
+.sib h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--color-blue); margin-bottom: 10px; }
+.sib p.lead { font-size: 17px; line-height: 1.5; font-weight: 550; margin-bottom: 12px; }
+.sib ul { display: grid; gap: 10px; padding: 0; list-style: none; }
+.sib li { display: flex; gap: 10px; font-size: 16px; line-height: 1.5; }
+.sib li::before { content: "→"; color: var(--color-coral); font-weight: 800; flex: none; }
+.rtag { display: inline-flex; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; background: var(--color-sand); color: var(--color-ink); margin-left: 6px; }
+
 /* Шапка */
 .hd { position: sticky; top: 0; z-index: 40; background: rgba(251,250,247,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-line); }
 .hd .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }

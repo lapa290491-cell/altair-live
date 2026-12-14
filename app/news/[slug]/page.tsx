@@ -8,7 +8,7 @@ import { FormatBadge } from "@/components/news/FormatBadge";
 import { RichText } from "@/components/news/RichText";
 import { ShareButtons } from "@/components/news/ShareButtons";
 import { formatDate, getAllArticles, getArticle, getRelatedArticles, stripMarkup } from "@/lib/articles";
-import { getCategory, getRegion } from "@/lib/taxonomy";
+import { getCategory, getRegion, regionPath } from "@/lib/taxonomy";
 import { SITE_NAME, absoluteUrl, withBasePath } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -73,7 +73,11 @@ export default async function NewsPage({ params }: Props) {
     author: { "@type": "Organization", name: article.author },
     publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: imageUrl("/logo.svg") } },
     mainEntityOfPage: url,
+    inLanguage: "ru",
+    isAccessibleForFree: true,
     articleSection: category?.title,
+    citation: article.sources.map((s) => s.url),
+    ...(region ? { contentLocation: { "@type": "Place", name: region.slug === "world" ? "Мир → Сибирь" : region.fullTitle } } : {}),
     ...(article.coverImage ? { image: article.coverImage.startsWith("http") ? article.coverImage : withBasePath(article.coverImage) } : {}),
   };
 
@@ -86,7 +90,7 @@ export default async function NewsPage({ params }: Props) {
           <span>/</span>
           {category && <Link href={"/category/" + category.slug + "/"} className="font-bold uppercase tracking-wide text-coral hover:underline">{category.title}</Link>}
           <FormatBadge format={article.format} />
-          {region && <Link href={"/region/" + region.slug + "/"} className="hover:text-ink">{region.title}</Link>}
+          {region && <Link href={regionPath(region.slug)} className="hover:text-ink">{region.title}</Link>}
         </nav>
 
         <h1 className="art-h1 mb-4">{article.title}</h1>
@@ -135,6 +139,25 @@ export default async function NewsPage({ params }: Props) {
         </p>
 
         <ArticleBody blocks={article.content} />
+
+        {article.siberiaAngle && (
+          <section id="mir-sibir" className="sib scroll-mt-28" aria-labelledby="mir-sibir-h">
+            <div className="k">Мир → Сибирь</div>
+            <h2 id="mir-sibir-h">{article.siberiaAngle.title}</h2>
+            <p className="lead">
+              <RichText text={article.siberiaAngle.lead} />
+            </p>
+            <ul>
+              {article.siberiaAngle.points.map((p, i) => (
+                <li key={i}>
+                  <span>
+                    <RichText text={p} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {article.keyNumber && (
           <div className="mt-10 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t-[3px] border-coral pt-5">
